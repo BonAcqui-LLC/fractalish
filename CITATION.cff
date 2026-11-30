@@ -1,14 +1,25 @@
 cff-version: 1.2.0
-message: "If you use or discuss this work, please cite the current public release and any DOI-bearing archives once available."
-title: "Fractalish: Public research home for Fractalish, Natural Math, and Cognitive Basin"
-version: "0.2.0"
-date-released: "2026-06-08"
+message: "If you use or discuss Consequential Formation, please cite the public framework candidate, v0.4 RC1."
+title: "Fractalish: Consequential Formation Research"
+version: "0.4 RC1"
+date-released: "2026-09-13"
 authors:
   - family-names: "Clow"
     given-names: "James Allen"
   - family-names: "Clow"
     given-names: "Melissa Ellen"
-url: "https://fractalish.com"
-type: generic
-abstract: "A public research program of Bonacqui focused on process from form, morphology as memory, Natural Math, Cognitive Basin, MCVA, AMCVA, and HOLD."
-license: "CC-BY-4.0"
+url: "https://fractalish.com/"
+repository-code: "https://github.com/BonAcqui-LLC/fractalish"
+abstract: "Fractalish publishes Consequential Formation research on how interactions leave durable changes, how those changes reshape present constraints, and how those constraints affect what can happen next."
+preferred-citation:
+  type: report
+  title: "Consequential Formation — Unified Framework"
+  authors:
+    - family-names: "Clow"
+      given-names: "James Allen"
+    - family-names: "Clow"
+      given-names: "Melissa Ellen"
+  version: "0.4 RC1"
+  date-released: "2026-09-13"
+  url: "https://fractalish.com/Consequential_Formation_Unified_Framework_v0_4_RC1_2026-09-13.md"
+  license: "CC-BY-4.0"
