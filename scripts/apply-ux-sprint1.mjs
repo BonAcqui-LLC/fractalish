@@ -104,7 +104,8 @@ function headerFor(filePath) {
   let currentHref = null;
   for (const m of NAV_MATCHERS) {
     if (m.test.test(wp)) {
-      currentHref = m.href;
+      // Evidence records have no current nav link for their section landing page.
+      if (m.href !== "/evidence" || routeKey(filePath) === m.href) currentHref = m.href;
       break;
     }
   }
