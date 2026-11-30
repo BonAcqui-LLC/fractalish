@@ -1,9 +1,10 @@
-/atlas /documents 301
-/atlas/ /documents 301
-/atlas.html /documents 301
-/library /documents 301
-/library/ /documents 301
-/library.html /documents 301
+/documents/ /documents 301
+/atlas /documents#evidence-records 301
+/atlas/ /documents#evidence-records 301
+/atlas.html /documents#evidence-records 301
+/library /documents#evidence-records 301
+/library/ /documents#evidence-records 301
+/library.html /documents#evidence-records 301
 /videos/ /videos 301
 /assets/figures/first-lift-fractal-tree-crystal-discharge-photosynthesis.png /assets/figures/first-life-volcano.webp 301
 /images/first-life-volcano.png /assets/figures/first-life-volcano.webp 301

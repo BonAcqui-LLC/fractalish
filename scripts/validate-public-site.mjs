@@ -43,6 +43,7 @@ function localTarget(raw, source) {
 }
 
 const files = walk(ROOT);
+const canonicalByFile = new Map();
 const leafGeneratorArchiveAllowlist = new Set([
   "archive/resonant-morphology-thesis-corrected-2026-07-13.html"
 ]);
@@ -86,6 +87,7 @@ for (const file of files) {
   }
   const robotsNoindex = /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*\bnoindex\b/i.test(html);
   const canonicalMatches = [...html.matchAll(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/gi)];
+  if (!redirect && canonicalMatches.length === 1) canonicalByFile.set(file, canonicalMatches[0][1]);
   const metaDescriptionCount = (html.match(/<meta\b[^>]*name=["']description["'][^>]*content=["'][^"']+["'][^>]*>/gi) || []).length;
   if (!redirect && !robotsNoindex && canonicalMatches.length !== 1) {
     warnings.push(`${rel}: expected one canonical link`);
@@ -443,6 +445,14 @@ for (const required of ["https://fractalish.com/", "https://fractalish.com/start
 }
 if (locations.includes("https://fractalish.com/ageometrics.html")) errors.push("sitemap.xml: redirect alias ageometrics.html should not be indexed");
 for (const loc of locations) {
+  if (!URL.canParse(loc)) {
+    errors.push(`sitemap.xml: invalid URL ${loc}`);
+    continue;
+  }
+  const target = localTarget(new URL(loc).pathname, path.join(ROOT, "sitemap.xml"));
+  if (canonicalByFile.get(target) !== loc) {
+    errors.push(`sitemap.xml: ${loc} does not match the canonical URL of its content page`);
+  }
   if (loc.includes("#")) errors.push(`sitemap.xml: URL contains fragment ${loc}`);
   if (/\.html(?:$|[?#])/.test(loc)) errors.push(`sitemap.xml: URL uses .html instead of extensionless public URL ${loc}`);
   if (loc === "https://fractalish.com/atlas" || loc === "https://fractalish.com/library") {
@@ -477,9 +487,14 @@ if (fs.existsSync(headersPath)) {
 
 const redirectsPath = path.join(ROOT, "_redirects");
 if (fs.existsSync(redirectsPath)) {
-  const redirects = fs.readFileSync(redirectsPath, "utf8");
-  for (const rule of ["/atlas /documents 301", "/atlas.html /documents 301", "/library /documents 301", "/library.html /documents 301"]) {
-    if (!redirects.includes(rule)) errors.push(`_redirects: missing ${rule}`);
+  const redirects = new Set(fs.readFileSync(redirectsPath, "utf8").split(/\r?\n/).map((line) => line.trim()));
+  const evidenceRecords = "/documents#evidence-records";
+  const requiredRedirects = ["/documents/ /documents 301"];
+  for (const alias of ["/atlas", "/atlas/", "/atlas.html", "/library", "/library/", "/library.html"]) {
+    requiredRedirects.push(`${alias} ${evidenceRecords} 301`);
+  }
+  for (const rule of requiredRedirects) {
+    if (!redirects.has(rule)) errors.push(`_redirects: missing ${rule}`);
   }
 } else {
   errors.push("_redirects: missing redirect file");
