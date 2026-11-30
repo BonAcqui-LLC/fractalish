@@ -70,6 +70,11 @@ for (const file of files) {
   if (!pageClass || !allowedPageClasses.has(pageClass)) errors.push(`${rel}: missing or invalid page classification metadata`);
   if (bodyClass !== pageClass) errors.push(`${rel}: body page classification differs from metadata`);
   if (!redirect) {
+    const header = html.match(/<header class="site-header">[\s\S]*?<\/header>/i)?.[0] ?? "";
+    const evidenceLink = header.match(/<a\b[^>]*\bhref="\/evidence"[^>]*>/i)?.[0] ?? "";
+    const evidenceIsCurrent = /\baria-current="page"/i.test(evidenceLink);
+    const isEvidencePage = rel === "evidence.html" || rel === "evidence/index.html";
+    if (evidenceIsCurrent !== isEvidencePage) errors.push(`${rel}: the Evidence navigation link must mark only /evidence as current`);
     const currentCss = (html.match(/\/assets\/site\.css\?v=canon-collapse-20260912/g) || []).length;
     if (currentCss !== 1) errors.push(`${rel}: expected one current stylesheet token, found ${currentCss}`);
     if (/href=["']\/(?:styles\.css|assets\/search\.css)/i.test(html)) errors.push(`${rel}: obsolete public stylesheet dependency remains`);
