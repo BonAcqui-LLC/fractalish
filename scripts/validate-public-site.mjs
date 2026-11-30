@@ -298,7 +298,8 @@ if (!formationThreshold) {
 
 const homeHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 if (!homeHtml.includes("Fractalish studies how possibilities become consequences, how consequences become durable structure, and what that structure is entitled to do next.")) errors.push("index.html: missing September 30 public thesis");
-if (!/CF v0\.4 RC1 remains the public canonical candidate[\s\S]*v0\.12 concordance is a working, non-canonical synchronization record/i.test(homeHtml)) errors.push("index.html: missing canonical-candidate / working-sync authority boundary");
+if (!/CF v0\.4 RC1 remains the public framework candidate[\s\S]*v0\.12 concordance is an unpublished working record/i.test(homeHtml)) errors.push("index.html: missing public framework candidate / unpublished concordance boundary");
+if (!homeHtml.includes('href="/research/drift-governance/">Read the public Drift Governance note</a>')) errors.push("index.html: missing public Drift Governance link");
 if (!/Proposal Space[\s\S]*Promotion Gate[\s\S]*Formed State[\s\S]*Later Recruitment/i.test(homeHtml)) errors.push("index.html: missing proposal-space / formed-state architecture orientation");
 if (!/Public AI laboratory[\s\S]*Keep the intelligence\. Govern the consequences/i.test(homeHtml)) errors.push("index.html: missing AI drift-governance doorway");
 if (!/og:image[\s\S]*cf-social-card\.png/i.test(homeHtml)) errors.push("index.html: homepage social image is not the fixed PNG card");
