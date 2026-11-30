@@ -5,6 +5,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const sharedHead = fs.readFileSync(path.join(ROOT, "_partials", "site-head.html"), "utf8").replace(/\r\n/g, "\n").trim();
 const errors = [];
 const warnings = [];
 const mojibakePattern = /(?:\uFFFD|\u00E2[\u0080-\uFFFF]|\u00C3[\u0080-\uFFFF]|\u00C2[\u0080-\uFFFF])/;
@@ -49,6 +50,10 @@ for (const file of files) {
   const rel = relative(file);
   const html = fs.readFileSync(file, "utf8");
   const redirect = /http-equiv=["']refresh["']/i.test(html);
+  if (!redirect && !rel.startsWith("docs/visual-audit/")) {
+    const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1].replace(/\r\n/g, "\n") ?? "";
+    if (head.split(sharedHead).length !== 2) errors.push(`${rel}: expected one shared icon and manifest block in the head`);
+  }
   const h1Count = (html.match(/<h1\b/gi) || []).length;
   const idList = ids(html);
   const duplicateIds = [...new Set(idList.filter((id, i) => idList.indexOf(id) !== i))];
