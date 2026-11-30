@@ -1,5 +1,5 @@
 /**
- * Sprint 1 UX: inject unified site-header + site-footer on all HTML pages.
+ * Sprint 1 UX: apply the shared head, header, and footer to public pages.
  * Sets aria-current from pathname. Skips _partials.
  */
 import fs from "node:fs";
@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 
+const SITE_HEAD = fs.readFileSync(path.join(ROOT, "_partials", "site-head.html"), "utf8").trimEnd();
 const HEADER = fs.readFileSync(path.join(ROOT, "_partials", "site-header.html"), "utf8").trim();
 const FOOTER = fs.readFileSync(path.join(ROOT, "_partials", "site-footer.html"), "utf8").trim();
 
@@ -193,6 +194,13 @@ function applyCanonCopy(html, filePath) {
   return out;
 }
 
+function applySiteHead(html) {
+  return html.replace(/(<head\b[^>]*>)([\s\S]*?)(<\/head>)/i, (_, opening, content, closing) => {
+    const current = content.replace(/[ \t]*<link\b[^>]*\srel=["'](?:shortcut icon|icon|apple-touch-icon(?:-precomposed)?|manifest)["'][^>]*>[ \t]*(?:\r?\n)?/gi, "");
+    return `${opening}${current.trimEnd()}\n${SITE_HEAD}\n${closing}`;
+  });
+}
+
 function applyChrome(html, filePath) {
   const redirect = /http-equiv=["']refresh["']/i.test(html);
   if (redirect && /name=["']fractalish:page-class["'][^>]*content=["']ADMIN\/UTILITY["']/i.test(html) && /data-page-class=["']ADMIN\/UTILITY["']/i.test(html) && /\/assets\/site\.css\?v=canon-collapse-20260912/i.test(html) && !/(?:nav-groups|site-footer|site-ai-widget|\/styles\.css|\/assets\/search\.css)/i.test(html)) return html;
@@ -207,6 +215,7 @@ function applyChrome(html, filePath) {
     return out;
   }
   out = ensureMetadata(ensureAssets(out), filePath);
+  if (!routeKey(filePath).startsWith("/docs/visual-audit/")) out = applySiteHead(out);
   const header = headerFor(filePath);
 
   // Remove existing primary header(s)
