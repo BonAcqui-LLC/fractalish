@@ -24,9 +24,14 @@ class Page(HTMLParser):
             if any(t in self.stack for t in ['h1','h2','h3','h4']): self.headings.append(data)
 def clean(parts): return re.sub(r'\s+', ' ', ' '.join(parts)).strip()
 docs={}
-for file in sorted(ROOT.rglob('*.html')):
+public_pages=[]
+for file in ROOT.rglob('*.html'):
     rel=file.relative_to(ROOT)
     if any(p.startswith('.') or p in ['node_modules','_partials','live-verification'] for p in rel.parts): continue
+    if rel.parts[:2] == ('docs', 'visual-audit'): continue
+    public_pages.append(rel)
+for rel in sorted(public_pages):
+    file=ROOT/rel
     p=Page(); p.feed(file.read_text(encoding='utf-8-sig'))
     if p.skip or not p.body or rel.as_posix() in ['search.html','404.html']: continue
     url=p.canonical or ('https://fractalish.com/'+rel.as_posix())
@@ -40,7 +45,7 @@ if '--check' in sys.argv:
     if not target.exists() or target.read_text(encoding='utf-8') != output: raise SystemExit('Search index is stale: run python scripts/build-search-index.py')
 else: target.write_text(output,encoding='utf-8',newline='\n')
 print(f'Search index: {len(docs)} public pages, {len(output.encode())} bytes')
-routes=sorted('/'+p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*.html') if not any(x.startswith('.') or x in ['node_modules','_partials','live-verification'] for x in p.relative_to(ROOT).parts))
+routes=sorted('/'+rel.as_posix() for rel in public_pages)
 manifest=json.dumps(routes,indent=2)+'\n'
 for target in [ROOT/'assets/search-routes.json',ROOT/'services/search-worker/routes.json']:
     if '--check' in sys.argv:

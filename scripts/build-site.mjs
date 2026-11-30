@@ -17,4 +17,5 @@ if (search.status !== 0) process.exit(search.status ?? 1);
 
 run(process.execPath, ["scripts/validate-public-site.mjs"]);
 run(process.execPath, ["scripts/test-search.mjs"]);
+run(process.execPath, ["scripts/prepare-pages-assets.mjs"]);
 console.log("PASS: complete Fractalish static-site build.");
