@@ -11,14 +11,15 @@ const warnings = [];
 const mojibakePattern = /(?:\uFFFD|\u00E2[\u0080-\uFFFF]|\u00C3[\u0080-\uFFFF]|\u00C2[\u0080-\uFFFF])/;
 const declarationPunctuationLossPattern = /(?:[Hh]uman\?AI|human\?machine|reproduction\?not|\?Show your work\?|\?slop\?)/;
 
-function walk(dir, out = []) {
+const ignoredDirectories = new Set([".git", ".wrangler", "node_modules", "live-verification"]);
+
+function* walk(dir, ignored = ignoredDirectories) {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
-    if ([".git", ".wrangler", "node_modules", "_partials", "live-verification"].includes(ent.name)) continue;
+    if (ignored.has(ent.name)) continue;
     const full = path.join(dir, ent.name);
-    if (ent.isDirectory()) walk(full, out);
-    else if (ent.name.endsWith(".html")) out.push(full);
+    if (ent.isDirectory()) yield* walk(full, ignored);
+    else yield full;
   }
-  return out;
 }
 
 function relative(file) {
@@ -42,7 +43,8 @@ function localTarget(raw, source) {
   return full;
 }
 
-const files = walk(ROOT);
+const htmlIgnoredDirectories = new Set([...ignoredDirectories, "_partials"]);
+const files = [...walk(ROOT, htmlIgnoredDirectories)].filter((file) => file.endsWith(".html"));
 const canonicalByFile = new Map();
 const leafGeneratorArchiveAllowlist = new Set([
   "archive/resonant-morphology-thesis-corrected-2026-07-13.html"
@@ -500,10 +502,11 @@ if (fs.existsSync(redirectsPath)) {
   errors.push("_redirects: missing redirect file");
 }
 
-for (const jsFile of fs.readdirSync(ROOT, { recursive: true }).filter((name) => /\.(?:js|mjs)$/.test(name))) {
-  if (jsFile.includes(".git") || jsFile.includes("node_modules") || jsFile.includes("live-verification")) continue;
-  if (jsFile === path.join("scripts", "validate-public-site.mjs")) continue;
-  const js = fs.readFileSync(path.join(ROOT, jsFile), "utf8");
+for (const file of walk(ROOT)) {
+  if (!/\.(?:js|mjs)$/.test(file)) continue;
+  const jsFile = relative(file);
+  if (jsFile === "scripts/validate-public-site.mjs") continue;
+  const js = fs.readFileSync(file, "utf8");
   if (/\b(?:innerHTML|outerHTML|insertAdjacentHTML)\b/.test(js)) {
     errors.push(`${jsFile}: unsafe DOM insertion pattern present`);
   }
