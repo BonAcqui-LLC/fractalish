@@ -109,8 +109,13 @@ function requestUrl(url, { follow = false, redirectsLeft = 8 } = {}) {
 
 async function fetchUrl(url) {
   const response = await requestUrl(url);
+  const location = response.headers.get("location");
+  const directoryRedirect = response.status === 301
+    && location
+    && normalizeUrl(location, url)?.pathname === `${url.pathname}/`;
+  // Python's local server gives directories precedence over extensionless HTML.
   if (
-    response.status === 404 &&
+    (response.status === 404 || directoryRedirect) &&
     /^(?:localhost|127\.0\.0\.1)$/.test(url.hostname) &&
     isPage(url) &&
     !url.pathname.endsWith("/") &&
@@ -123,7 +128,6 @@ async function fetchUrl(url) {
       return { response: fallbackResponse };
     }
   }
-  const location = response.headers.get("location");
   if (response.status >= 300 && response.status < 400 && location) {
     const next = normalizeUrl(location, url);
     redirects.push({ from: url.href, status: response.status, to: next?.href || location });
