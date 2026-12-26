@@ -4,7 +4,11 @@
 
 This repository contains the public static site and evidence record for Fractalish. Consequential Formation is the current framework. Suspending explanatory privilege from inherited categories is its constitutive investigative operation, introduced publicly as Erase the Categories. Named projects are experiments, implementations, evidence, and historical formation.
 
-## Current Canonical-Candidate Orientation
+## December 26, 2026 — Current research
+
+The [living public CF reference](https://github.com/BonAcqui-LLC/consequential-formation-public/blob/main/BOOK_OUTLINE.md) is at editorial v0.26 (72 chapters). [Christmas Research Rounds I–VIII](https://github.com/BonAcqui-LLC/consequential-formation-public/blob/60503516724a7d3cc1a80bf9f1b86fe2633c2f3c/research/team-rounds/2026-12-25-26-christmas-formation-rounds-i-viii.md) follows the progression from tipping as escape through the formative surface, predictive realizer, continuation, molecular switching, suspended codec, cooperative transport and distributed environmental sensing. The new [public release](https://fractalish.com/releases/2026-12-26-cooperative-continuation) synthesizes the December developments with evidence boundaries. It does not elevate hypotheses or software illustrations to measured physics. The September candidate remains a dated orientation artifact; frozen source claims retain their authority.
+
+## Dated Canonical-Candidate Orientation
 
 - Full current candidate: [`Consequential_Formation_Unified_Framework_v0_4_RC1_2026-09-13.md`](Consequential_Formation_Unified_Framework_v0_4_RC1_2026-09-13.md)
 - Prior orientation candidate: [`Consequential_Formation_Unified_Framework_v0_3_2026-09-13.md`](Consequential_Formation_Unified_Framework_v0_3_2026-09-13.md)

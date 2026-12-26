@@ -1,0 +1,41 @@
+{
+  "schema_version": "fractalish.research-release.v1",
+  "id": "RR-2026-12-26-CF-CONTINUATION",
+  "title": "From Tipping to Cooperative Continuation",
+  "date": "2026-12-26",
+  "project": "Consequential Formation",
+  "status": "EXTENSION",
+  "evidence_class": "WORKING HYPOTHESES / PRELIMINARY NUMERICAL ILLUSTRATIONS",
+  "source_precedence": [
+    "raw/executable receipt",
+    "frozen specification/preregistration",
+    "experiment report",
+    "handoff",
+    "interpretation"
+  ],
+  "claims": [
+    "Tipping is a candidate switching and accessibility mechanism in some systems, not an axiom of CF.",
+    "Persistent physical alteration and causal recruitment must be measured separately.",
+    "Prepared physical relationships may reduce full-cycle switching or transport cost under specific conditions; this is a testable hypothesis.",
+    "The formative codec remains a proposed mechanism, not a realized intelligence."
+  ],
+  "limitations": [
+    "Model submissions and numerical illustrations were not independently reproduced as physical experiments.",
+    "The published dossier records omitted costs, unmatched conditions, negative examples and experimental obligations.",
+    "Local consequence is not automatically a remotely detectable signal. The proposal does not establish universality of motion, tipping, memory, or cooperative transport."
+  ],
+  "failed_gates_preserved": true,
+  "source_files": [
+    {
+      "label": "December public research synopsis and pinned source links",
+      "file": "CF_DECEMBER_RESEARCH_SYNOPSIS.md",
+      "role": "editorial_synopsis_not_primary_evidence"
+    }
+  ],
+  "sha256": {
+    "CF_DECEMBER_RESEARCH_SYNOPSIS.md": "945c5d3e102e9a72c92d29ad32b0c3785d70c4ca49afa46329d6facc9d5078b1"
+  },
+  "supersedes": [],
+  "superseded_by": null,
+  "canonical_relation": "This is a chronological public research extension, not a replacement for or freeze of CF v0.4 RC1. The separate living book outline is editorial v0.26; evidence classes remain independent of either version number."
+}

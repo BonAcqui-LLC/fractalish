@@ -229,7 +229,7 @@ for (const release of releaseRecords) {
     if (!checksums.includes(`${actual}  ${artifact.file}`)) errors.push(`Research Release ${release.id}: checksum listing missing ${artifact.file}`);
     if (/\.(?:md|txt|json)$/i.test(artifact.file)) {
       const text = fs.readFileSync(artifactPath, "utf8");
-      if (/[A-Z]:[\\/]|Users[\\/]moop/i.test(text)) errors.push(`Research Release ${release.id}: public source leaks an absolute workstation path in ${artifact.file}`);
+      if (/(?:^|[^A-Za-z0-9])[A-Z]:[\\/]|Users[\\/]moop/i.test(text)) errors.push(`Research Release ${release.id}: public source leaks an absolute workstation path in ${artifact.file}`);
       if (/(?:AWSAccessKeyId|x-amz-security-token|X-Amz-Credential|[?&]Signature=)/i.test(text)) errors.push(`Research Release ${release.id}: public source contains a signed credential URL in ${artifact.file}`);
     }
   }
@@ -307,13 +307,17 @@ if (!formationThreshold) {
   if (/Hunter Marr/i.test(article)) errors.push("Formation threshold release: Hunter Marr appears instead of Wade Marr");
   const homeReleaseSource = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const homeReleaseLinks = [...homeReleaseSource.matchAll(/href="\/releases\/([^"]+)"/g)].map((match) => match[1]);
-  if (homeReleaseLinks[0] !== formationThreshold.slug) errors.push("index.html: Formation Protocol release is not the newest homepage release");
+  if (!homeReleaseLinks.includes(formationThreshold.slug) && releaseRecords.filter((release) => release.featured && release.date > formationThreshold.date).length < 3) errors.push("index.html: Formation Protocol release missing from the latest featured releases");
 }
 
 const homeHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-if (!homeHtml.includes("Fractalish studies how possibilities become consequences, how consequences become durable structure, and what that structure is entitled to do next.")) errors.push("index.html: missing September 30 public thesis");
-if (!/CF v0\.4 RC1 remains the public framework candidate[\s\S]*v0\.12 concordance is an unpublished working record/i.test(homeHtml)) errors.push("index.html: missing public framework candidate / unpublished concordance boundary");
-if (!homeHtml.includes('href="/research/drift-governance/">Read the public Drift Governance note</a>')) errors.push("index.html: missing public Drift Governance link");
+if (!homeHtml.includes("How physical encounters change the conditions of what comes next.")) errors.push("index.html: missing current public thesis");
+const latestFeatured = releaseRecords.filter((release) => release.featured).sort((a, b) => b.date.localeCompare(a.date))[0];
+const homeFeed = homeHtml.split("<!-- RESEARCH_RELEASES:START -->")[1]?.split("<!-- RESEARCH_RELEASES:END -->")[0] ?? "";
+const firstFeatured = homeFeed.match(/href="\/releases\/([^"]+)"/)?.[1];
+if (latestFeatured && firstFeatured !== latestFeatured.slug) errors.push("index.html: newest featured release is not first in the feed");
+if (!/editorial v0\.26[\s\S]*CF v0\.4 RC1 remains a dated, not-frozen orientation/i.test(homeHtml)) errors.push("index.html: missing current editorial reference / dated framework boundary");
+if (!homeHtml.includes('href="/research/drift-governance/"')) errors.push("index.html: missing public Drift Governance link");
 if (!/Proposal Space[\s\S]*Promotion Gate[\s\S]*Formed State[\s\S]*Later Recruitment/i.test(homeHtml)) errors.push("index.html: missing proposal-space / formed-state architecture orientation");
 if (!/Public AI laboratory[\s\S]*Keep the intelligence\. Govern the consequences/i.test(homeHtml)) errors.push("index.html: missing AI drift-governance doorway");
 if (!/og:image[\s\S]*cf-social-card\.png/i.test(homeHtml)) errors.push("index.html: homepage social image is not the fixed PNG card");
@@ -368,7 +372,7 @@ for (const rel of refreshed) {
 
 const index = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 for (const phrase of [
-  "Fractalish studies how possibilities become consequences, how consequences become durable structure, and what that structure is entitled to do next.",
+  "How physical encounters change the conditions of what comes next.",
   "Suspend the category. Keep the evidence. Audit what returns.",
   "The lines are not the territory.",
   "changed future possibilities",
@@ -407,7 +411,7 @@ for (const phrase of [
   "Mutual constitution does not mean identity",
   "CAPABILITY != HOST POLICY != ACQUIRED FORMATION",
   "SPECIFICATION / BUILD-TEST TARGET",
-  "Current canonical candidate - CF v0.4 RC1",
+  "Living public research reference",
   "Representation for audit is not mechanism of execution",
   "This does not establish one self across bodies",
 ]) {
