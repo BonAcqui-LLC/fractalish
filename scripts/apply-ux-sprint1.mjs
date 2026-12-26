@@ -14,6 +14,7 @@ const HEADER = fs.readFileSync(path.join(ROOT, "_partials", "site-header.html"),
 const FOOTER = fs.readFileSync(path.join(ROOT, "_partials", "site-footer.html"), "utf8").trim();
 
 const NAV_MATCHERS = [
+  { test: /^\/now-trace-it(?:\.html)?$/, href: "/now-trace-it" },
   { test: /start-here/, href: "/start-here" },
   { test: /^\/ai(?:\/|$)/, href: "/ai" },
   { test: /^\/releases(?:\/|$)/, href: "/evidence" },
@@ -23,7 +24,7 @@ const NAV_MATCHERS = [
   { test: /search/, href: "/search" },
 ];
 
-const JOURNEY = new Set(["/", "/start-here", "/rounds", "/what-emerged", "/life-autonomy", "/memory-intelligence", "/cognition", "/reinspect-knowledge", "/build-with-it"]);
+const JOURNEY = new Set(["/", "/now-trace-it", "/start-here", "/rounds", "/what-emerged", "/life-autonomy", "/memory-intelligence", "/cognition", "/reinspect-knowledge", "/build-with-it"]);
 const FRAMEWORK = new Set(["/consequential-formation", "/erase-the-nouns", "/what-cf-does-not-claim", "/scientific-neighbors", "/try-to-kill-it", "/constitution"]);
 const CHAT_ROUTES = new Set(["/start-here", "/consequential-formation", "/search"]);
 
@@ -131,7 +132,7 @@ function ensureAssets(html) {
   }
   out = out.replace(/\s*<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']\/(?:styles\.css|assets\/(?:site|search)\.css)[^"']*["'][^>]*>\s*/gi, "\n");
   out = out.replace(/\s*<script\b[^>]*src=["']\/assets\/site\.js[^"']*["'][^>]*><\/script>\s*/gi, "\n");
-  out = out.replace(/<\/head>/i, '  <link rel="stylesheet" href="/assets/site.css?v=canon-collapse-20260912">\n  <script src="/assets/site.js?v=canon-collapse-20260912" defer></script>\n</head>');
+  out = out.replace(/<\/head>/i, '  <link rel="stylesheet" href="/assets/site.css?v=now-trace-it-20261226">\n  <script src="/assets/site.js?v=now-trace-it-20261226" defer></script>\n</head>');
   out = out.replace(/https:\/\/fractalish\.com\/assets\/figures\/[^"']+\.svg/gi, "https://fractalish.com/assets/figures/cf-social-card.png");
   return out;
 }
@@ -204,7 +205,7 @@ function applySiteHead(html) {
 
 function applyChrome(html, filePath) {
   const redirect = /http-equiv=["']refresh["']/i.test(html);
-  if (redirect && /name=["']fractalish:page-class["'][^>]*content=["']ADMIN\/UTILITY["']/i.test(html) && /data-page-class=["']ADMIN\/UTILITY["']/i.test(html) && /\/assets\/site\.css\?v=canon-collapse-20260912/i.test(html) && !/(?:nav-groups|site-footer|site-ai-widget|\/styles\.css|\/assets\/search\.css)/i.test(html)) return html;
+  if (redirect && /name=["']fractalish:page-class["'][^>]*content=["']ADMIN\/UTILITY["']/i.test(html) && /data-page-class=["']ADMIN\/UTILITY["']/i.test(html) && /\/assets\/site\.css\?v=now-trace-it-20261226/i.test(html) && !/(?:nav-groups|site-footer|site-ai-widget|\/styles\.css|\/assets\/search\.css)/i.test(html)) return html;
   const pageClass = classify(filePath, redirect);
   let out = applyClassification(applyCanonCopy(html, filePath), pageClass);
   out = out.replace(/\s*<script\b[^>]*src=["']\/site-ai-widget\.js[^"']*["'][^>]*><\/script>\s*/gi, "\n");

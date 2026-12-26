@@ -3402,3 +3402,47 @@ body[data-page-class="HISTORICAL_RECORD"] main {
   table { table-layout: auto; }
   tr, figure, article { break-inside: avoid; }
 }
+
+/* Persistent CF challenge: available even when mobile primary navigation is closed. */
+.trace-nav {
+  border-top: 1px solid var(--line);
+  background: rgba(124, 255, 107, 0.035);
+}
+.trace-nav > a {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 9px 24px 10px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 20px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.trace-nav-title {
+  font: 700 17px/1.35 Georgia, "Times New Roman", serif;
+}
+.trace-nav-title strong {
+  color: var(--accent-3);
+}
+.trace-nav-method {
+  color: var(--muted);
+  font: 500 12px/1.5 system-ui, sans-serif;
+}
+.trace-nav > a:hover .trace-nav-title strong,
+.trace-nav > a[aria-current="page"] .trace-nav-title strong {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.trace-nav > a:focus-visible {
+  outline: 2px solid var(--accent-3);
+  outline-offset: -4px;
+}
+html { scroll-padding-top: 120px; }
+@media (max-width: 780px) {
+  .trace-nav > a { padding: 8px 18px 9px; flex-direction: column; align-items: flex-start; gap: 3px; }
+  .trace-nav-title { font-size: 16px; }
+  .trace-nav-method { font-size: 11px; }
+  html { scroll-padding-top: 150px; }
+}
