@@ -74,11 +74,14 @@ for (const file of files) {
   if (bodyClass !== pageClass) errors.push(`${rel}: body page classification differs from metadata`);
   if (!redirect) {
     const header = html.match(/<header class="site-header">[\s\S]*?<\/header>/i)?.[0] ?? "";
+    const traceLink = header.match(/<a\b[^>]*\bhref="\/now-trace-it"[^>]*>/i)?.[0] ?? "";
+    if (!traceLink || !header.includes("Of course it's all physical. <strong>Now trace it.</strong>") || !header.includes("Remove the labels. Retain the measurements. Follow the formation.")) errors.push(`${rel}: missing persistent CF challenge`);
+    if (/\baria-current="page"/i.test(traceLink) !== (rel === "now-trace-it.html")) errors.push(`${rel}: invalid CF challenge current-page marker`);
     const evidenceLink = header.match(/<a\b[^>]*\bhref="\/evidence"[^>]*>/i)?.[0] ?? "";
     const evidenceIsCurrent = /\baria-current="page"/i.test(evidenceLink);
     const isEvidencePage = rel === "evidence.html" || rel === "evidence/index.html";
     if (evidenceIsCurrent !== isEvidencePage) errors.push(`${rel}: the Evidence navigation link must mark only /evidence as current`);
-    const currentCss = (html.match(/\/assets\/site\.css\?v=canon-collapse-20260912/g) || []).length;
+    const currentCss = (html.match(/\/assets\/site\.css\?v=now-trace-it-20261226/g) || []).length;
     if (currentCss !== 1) errors.push(`${rel}: expected one current stylesheet token, found ${currentCss}`);
     if (/href=["']\/(?:styles\.css|assets\/search\.css)/i.test(html)) errors.push(`${rel}: obsolete public stylesheet dependency remains`);
   }
